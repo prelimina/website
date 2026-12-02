@@ -81,10 +81,9 @@ const { clientToken, priceId } = site.paddle;
       .
     </p>
   </div>
-  {checkout.open && <script
-    src="https://cdn.paddle.com/paddle/v2/paddle.js"
-    is:inline
-  ></script>}
+  {checkout.open && (
+    <script src="https://cdn.paddle.com/paddle/v2/paddle.js" is:inline></script>
+  )}
 </Layout>
 
 <script>
@@ -106,7 +105,12 @@ const { clientToken, priceId } = site.paddle;
     message.hidden = false;
   };
   const paddle = (window as unknown as { Paddle?: PaddleApi }).Paddle;
-  if (frame && seatsInput) {
+  // Paddle approved prelimina.com only, so www visitors pay on the bare domain.
+  if (location.hostname === 'www.prelimina.com') {
+    location.replace(
+      `https://prelimina.com${location.pathname}${location.search}`,
+    );
+  } else if (frame && seatsInput) {
     const { token, price, maxSeats } = frame.dataset;
     const max = Number(maxSeats);
     const query = new URLSearchParams(location.search);

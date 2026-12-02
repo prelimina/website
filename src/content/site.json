@@ -32,9 +32,9 @@
     }
   },
   "paddle": {
-    "_comment": "Paddle Billing (live), same account as quickwake.app. clientToken is the public client-side token for Paddle.js (Paddle > Developer tools > Authentication); priceId is the yearly subscription price (Catalog > Products > Prelimina). Either empty = no Buy button, and /checkout/ asks buyers to write to us.",
-    "clientToken": "",
-    "priceId": ""
+    "_comment": "Paddle Billing (live), same account as quickwake.app. clientToken = public client-side token 'prelimina.com checkout' (Paddle > Developer tools > Authentication, 2 Dec 2026). priceId = Josip's yearly price, tax excluded (Catalog > Products > Prelimina, pro_01m4ws0e18rwzdryzep3x737zr). Either empty = no Buy button, and /checkout/ asks buyers to write to us.",
+    "clientToken": "live_f87b31ab49c4e27680538cf7546",
+    "priceId": "pri_01m4ws5ptnyns3prye9ps0dgmk"
   },
   "policies": {
     "updated": "2026-12-02",
