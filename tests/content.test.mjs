@@ -158,7 +158,7 @@ test('built pages, links, anchors, and assets are indexable where intended', () 
   const root = resolve('dist');
   assert.ok(existsSync(root), 'Run npm run build before npm test.');
   const htmlFiles = files(root).filter((path) => path.endsWith('.html'));
-  assert.equal(htmlFiles.length, 37);
+  assert.equal(htmlFiles.length, 38);
   for (const path of htmlFiles) {
     const html = readFileSync(path, 'utf8');
     const redirect = Object.entries({
@@ -185,6 +185,7 @@ test('built pages, links, anchors, and assets are indexable where intended', () 
     } else {
       if (
         path === join(root, 'confirmed', 'index.html') ||
+        path === join(root, 'checkout', 'index.html') ||
         path === join(root, '404.html')
       ) {
         assert.match(html, /name="robots" content="noindex, follow"/);
@@ -196,7 +197,11 @@ test('built pages, links, anchors, and assets are indexable where intended', () 
       const h1s = path.endsWith(join('capabilities', 'index.html')) ? 2 : 1;
       assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, h1s, path);
     }
-    assert.doesNotMatch(html, /<iframe|src="https?:|href="javascript:/);
+    // Paddle.js on the checkout page is the one external script (see the Paddle test below).
+    assert.doesNotMatch(
+      html.replace('src="https://cdn.paddle.com/paddle/v2/paddle.js"', ''),
+      /<iframe|src="https?:|href="javascript:/,
+    );
     // The CSP blocks inline styles, so the decorative flow must not rely on them.
     for (const [backdrop] of html.matchAll(/<div class="flow-backdrop"[\s\S]*?<\/div>/g))
       assert.doesNotMatch(backdrop, /style=/, path);
@@ -403,8 +408,12 @@ test('prelaunch pages do not invent downloads, offers, evidence, or private sour
   for (const path of files(resolve('dist')).filter((file) =>
     file.endsWith('.html'),
   )) {
-    // The configured commercial price is the only price allowed.
-    const html = readFileSync(path, 'utf8').replaceAll(price, '');
+    // The configured commercial price is the only price allowed, and the word checkout only as the
+    // Paddle checkout page and links to it.
+    if (path === resolve('dist/checkout/index.html')) continue;
+    const html = readFileSync(path, 'utf8')
+      .replaceAll(price, '')
+      .replaceAll('href="/checkout/"', '');
     for (const match of html.matchAll(/href="([^"]+\.(?:exe|msi|dmg|zip|AppImage)(?:[?#][^"]*)?)"/gi)) {
       assert.ok(catalogue.current?.downloads.some(download => download.installerUrl === match[1]),
         'Installer links must come from the verified catalogue');
@@ -506,4 +515,28 @@ test('the guide PDF matches its chapters and is linked from the guide', () => {
   );
   const ids = [...home.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
   assert.deepEqual(ids.filter((id, index) => ids.indexOf(id) !== index), []);
+});
+
+test('Paddle.js loads only on the checkout page, which alone allows it in the security headers', () => {
+  const open = Boolean(site.paddle.clientToken && site.paddle.priceId);
+  for (const path of files(resolve('dist')).filter((file) => file.endsWith('.html'))) {
+    const html = readFileSync(path, 'utf8');
+    if (path === resolve('dist/checkout/index.html')) {
+      assert.equal(html.includes('src="https://cdn.paddle.com/paddle/v2/paddle.js"'), open);
+      if (open) assert.ok(html.includes(`data-price="${site.paddle.priceId}"`));
+    } else {
+      assert.doesNotMatch(html, /paddle\.js|cdn\.paddle\.com/, path);
+    }
+  }
+  const home = readFileSync('dist/index.html', 'utf8');
+  assert.equal(home.includes('href="/checkout/"'), open);
+  const headers = readFileSync('public/_headers', 'utf8');
+  const [global, checkout] = headers.split(/^\/checkout\/\s*$/m);
+  assert.doesNotMatch(global.match(/Content-Security-Policy:.*/)[0], /paddle/i);
+  assert.match(checkout, /^\s*! Content-Security-Policy$/m);
+  assert.match(checkout, /script-src 'self' https:\/\/cdn\.paddle\.com;/);
+  assert.match(checkout, /frame-src https:\/\/buy\.paddle\.com;/);
+  assert.doesNotMatch(checkout, /profitwell/i);
+  if (site.paddle.clientToken) assert.match(site.paddle.clientToken, /^live_[0-9a-f]+$/);
+  if (site.paddle.priceId) assert.match(site.paddle.priceId, /^pri_[0-9a-z]+$/);
 });

@@ -36,6 +36,13 @@ export const commercial = {
     maximumFractionDigits: 0,
   }).format(site.commercial.price),
 };
+// Online checkout through Paddle (/checkout/); off until site.json has both the client token and the price.
+export const checkout = {
+  open: Boolean(site.paddle.clientToken && site.paddle.priceId),
+  href: '/checkout/',
+  label: 'Buy online',
+  maxSeats: 20,
+};
 export const licensingAction = {
   label: 'Ask about licensing',
   href: inquiryHref(

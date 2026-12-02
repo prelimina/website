@@ -4,3 +4,9 @@
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://bc7457dd.sibforms.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action https://bc7457dd.sibforms.com
+
+# Paddle.js runs the payment form on the checkout page only. It needs its stylesheet and inline styles;
+# its ProfitWell (Paddle Retain) tracking script stays blocked.
+/checkout/
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.paddle.com; style-src 'self' 'unsafe-inline' https://cdn.paddle.com; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://buy.paddle.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'

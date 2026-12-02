@@ -31,8 +31,13 @@
       "for": "the pre-release period"
     }
   },
+  "paddle": {
+    "_comment": "Paddle Billing (live), same account as quickwake.app. clientToken is the public client-side token for Paddle.js (Paddle > Developer tools > Authentication); priceId is the yearly subscription price (Catalog > Products > Prelimina). Either empty = no Buy button, and /checkout/ asks buyers to write to us.",
+    "clientToken": "",
+    "priceId": ""
+  },
   "policies": {
-    "updated": "2026-10-14",
+    "updated": "2026-12-02",
     "refundDays": 14
   },
   "reviewed": "2026-09-23",

@@ -1,7 +1,26 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { buildContactFixture } from './contact-fixture';
+
+const site = JSON.parse(readFileSync('src/content/site.json', 'utf8'));
+const checkoutOpen = Boolean(site.paddle.clientToken && site.paddle.priceId);
+
+// The tests never contact Paddle: a stub Paddle.js records what the checkout page asks for.
+const paddleStub = `window.__paddle = { calls: [] };
+window.Paddle = {
+  Initialize: (options) => window.__paddle.calls.push(['Initialize', options]),
+  Checkout: {
+    open: (options) => window.__paddle.calls.push(['open', options]),
+    updateItems: (items) => window.__paddle.calls.push(['updateItems', items]),
+  },
+};`;
+test.beforeEach(async ({ page }) => {
+  await page.route('https://cdn.paddle.com/**', (route) =>
+    route.fulfill({ contentType: 'text/javascript', body: paddleStub }),
+  );
+});
 
 const routes = [
   '/',
@@ -14,6 +33,7 @@ const routes = [
   '/legal/privacy/',
   '/legal/refunds/',
   '/changelog/',
+  '/checkout/',
   '/showcases/sloshing-validation/',
   '/showcases/liquid-handling/',
   '/showcases/spillway-gates/',
@@ -631,4 +651,48 @@ test('release signup submits in the background and reports success or failure', 
   await form.locator('input[type="email"]').fill('reader@example.test');
   await form.locator('button').click();
   await expect(form.locator('.signup-status')).toHaveText(/didn’t go through/);
+});
+
+test('checkout opens Paddle with the configured price, seats, and discount, or asks buyers to write', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await expect(page.locator('#pricing a[href="/checkout/"]')).toHaveCount(checkoutOpen ? 1 : 0);
+  await page.goto('/checkout/?seats=3&discount=launch10');
+  if (!checkoutOpen) {
+    await expect(page.locator('.checkout-message')).toContainText('not open yet');
+    await expect(page.locator('#checkout-frame')).toHaveCount(0);
+    return;
+  }
+  const calls = () => page.evaluate(() => (window as any).__paddle.calls);
+  await expect.poll(async () => (await calls()).length).toBe(2);
+  const [[init, initOptions], [open, openOptions]] = await calls();
+  expect([init, open]).toEqual(['Initialize', 'open']);
+  expect(initOptions.token).toBe(site.paddle.clientToken);
+  expect(openOptions.items).toEqual([{ priceId: site.paddle.priceId, quantity: 3 }]);
+  expect(openOptions.discountCode).toBe('LAUNCH10');
+  const seats = page.getByLabel('Seats');
+  await expect(seats).toHaveValue('3');
+  await seats.fill('99');
+  await seats.press('Tab');
+  await expect(seats).toHaveValue('20');
+  expect((await calls()).at(-1)).toEqual([
+    'updateItems',
+    [{ priceId: site.paddle.priceId, quantity: 20 }],
+  ]);
+  // Paddle's own payment links carry the transaction, so the page must not open a second checkout.
+  await page.goto('/checkout/?_ptxn=txn_test');
+  await expect.poll(async () => (await calls()).map(([name]: [string]) => name)).toEqual(['Initialize']);
+  await expect(page.getByLabel('Seats')).toBeHidden();
+});
+
+test('checkout says what to do when Paddle.js is blocked', async ({ page }) => {
+  test.skip(!checkoutOpen, 'online ordering is closed');
+  await page.unroute('https://cdn.paddle.com/**');
+  await page.route('https://cdn.paddle.com/**', (route) =>
+    route.fulfill({ contentType: 'text/javascript', body: '' }),
+  );
+  await page.goto('/checkout/');
+  await expect(page.locator('#checkout-message')).toContainText('could not load');
+  await expect(page.getByLabel('Seats')).toBeDisabled();
 });

@@ -1,0 +1,196 @@
+---
+// Paddle checkout for the commercial subscription. The pricing panel's "Buy online" links here; ?seats=N
+// presets the seat count and ?discount=CODE applies a Paddle discount (the inline form has no code field).
+// Paddle.js is the only third-party script on the site, and public/_headers allows it on this page only.
+import Layout from '../layouts/Layout.astro';
+import site from '../content/site.json';
+import {
+  checkout,
+  commercial,
+  licence,
+  licensingAction,
+  policies,
+} from '../content/content';
+const { clientToken, priceId } = site.paddle;
+---
+
+<Layout
+  title="Buy a commercial subscription"
+  description="Buy a Prelimina commercial subscription online through Paddle, our reseller and Merchant of Record."
+  noindex
+>
+  <div class="container page-container checkout-page">
+    <header class="page-hero">
+      <p class="case-label">Commercial subscription</p>
+      <h1>Buy Prelimina for commercial use.</h1>
+      <p>
+        {commercial.priceLabel} per seat per {commercial.period}, plus VAT where
+        applicable. A seat is {commercial.seat}.
+      </p>
+    </header>
+    {checkout.open ? (
+      <>
+        <label class="checkout-seats">
+          Seats
+          <input
+            id="checkout-seats"
+            type="number"
+            min="1"
+            max={checkout.maxSeats}
+            value="1"
+            inputmode="numeric"
+          />
+        </label>
+        <div
+          class="checkout-frame"
+          id="checkout-frame"
+          data-token={clientToken}
+          data-price={priceId}
+          data-max-seats={checkout.maxSeats}
+        />
+        <p
+          class="checkout-message"
+          id="checkout-message"
+          role="status"
+          hidden
+        />
+        <p class="checkout-notes">
+          Paddle.com is the Merchant of Record and sends your receipt. The
+          receipt is your licence record: Prelimina needs no key, and the
+          subscription covers commercial use for every seat bought, renewing
+          yearly until you cancel. Full refund within {policies.refundDays}{' '}
+          days. See the <a href="/legal/terms/">Terms of Service</a>,{' '}
+          <a href="/legal/refunds/">Refund Policy</a> and{' '}
+          <a href={licence.href}>Licence Agreement</a>.
+        </p>
+      </>
+    ) : (
+      <p class="checkout-message">
+        Online ordering is not open yet. Until then,{' '}
+        <a class="text-link" href={licensingAction.href}>
+          write to us
+        </a>
+        .
+      </p>
+    )}
+    <p class="checkout-alt">
+      Company invoice or a question first?{' '}
+      <a class="text-link" href={licensingAction.href}>
+        Write to us
+      </a>
+      .
+    </p>
+  </div>
+  {checkout.open && <script
+    src="https://cdn.paddle.com/paddle/v2/paddle.js"
+    is:inline
+  ></script>}
+</Layout>
+
+<script>
+  type PaddleApi = {
+    Initialize(options: object): void;
+    Checkout: {
+      open(options: object): void;
+      updateItems(items: object[]): void;
+    };
+  };
+  const frame = document.getElementById('checkout-frame');
+  const message = document.getElementById('checkout-message');
+  const seatsInput = document.getElementById(
+    'checkout-seats',
+  ) as HTMLInputElement | null;
+  const say = (text: string) => {
+    if (!message) return;
+    message.textContent = text;
+    message.hidden = false;
+  };
+  const paddle = (window as unknown as { Paddle?: PaddleApi }).Paddle;
+  if (frame && seatsInput) {
+    const { token, price, maxSeats } = frame.dataset;
+    const max = Number(maxSeats);
+    const query = new URLSearchParams(location.search);
+    const clamp = (value: number) =>
+      Math.min(max, Math.max(1, Math.round(value) || 1));
+    seatsInput.value = String(clamp(Number(query.get('seats') ?? 1)));
+    const items = () => [
+      { priceId: price, quantity: clamp(Number(seatsInput.value)) },
+    ];
+    const settings = {
+      displayMode: 'inline',
+      frameTarget: 'checkout-frame',
+      frameInitialHeight: 450,
+      frameStyle:
+        'width: 100%; min-width: 312px; background-color: transparent; border: none;',
+      locale: 'en',
+      theme: 'light',
+      allowLogout: false,
+    };
+    if (!paddle) {
+      // Blocked by an ad or script blocker, or the network.
+      seatsInput.disabled = true;
+      say(
+        'The payment form could not load. Allow cdn.paddle.com in your browser, or write to us below.',
+      );
+    } else {
+      paddle.Initialize({
+        token,
+        // Also used when Paddle opens one of its own payment links (?_ptxn=).
+        checkout: { settings },
+        eventCallback: (event: { name?: string }) => {
+          if (event.name === 'checkout.completed') {
+            seatsInput.disabled = true;
+            say(
+              'Thank you. Paddle is emailing your receipt; keep it as your licence record.',
+            );
+          }
+        },
+      });
+      if (query.has('_ptxn')) {
+        seatsInput.closest('label')?.setAttribute('hidden', '');
+      } else {
+        const discountCode =
+          (query.get('discount') ?? '').trim().toUpperCase() || undefined;
+        paddle.Checkout.open({ items: items(), settings, discountCode });
+        seatsInput.addEventListener('change', () => {
+          seatsInput.value = String(clamp(Number(seatsInput.value)));
+          paddle.Checkout.updateItems(items());
+        });
+      }
+    }
+  }
+</script>
+
+<style>
+  .checkout-page {
+    max-width: 46rem;
+  }
+  .checkout-seats {
+    display: inline-flex;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+  .checkout-seats[hidden] {
+    display: none;
+  }
+  .checkout-seats input {
+    width: 5rem;
+    padding: 0.35rem 0.5rem;
+    font: inherit;
+  }
+  .checkout-frame {
+    min-height: 450px;
+  }
+  .checkout-message {
+    margin: 1.5rem 0;
+    font-size: 1.1rem;
+  }
+  .checkout-notes,
+  .checkout-alt {
+    color: var(--muted);
+  }
+  .checkout-alt {
+    margin-top: 2rem;
+  }
+</style>
