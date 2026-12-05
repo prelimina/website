@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "version": "0.4.1",
+  "releaseId": 470597743,
+  "publishedAt": "2026-12-05T19:29:28Z",
+  "notesSha256": "79db0e0af4465fdfc22ad2c31f7ddc9acd88f2f6e71018a2fee1396bfa71dbf8",
+  "manifestSha256": "fb67bb1d071fe0a786fdf452ec8aa01f20f1c61f5b7f192bc89f5ed86b6b7195",
+  "manifestUrl": "https://github.com/prelimina/desktop/releases/download/v0.4.1/download-manifest.json",
+  "downloads": [
+    {
+      "channel": "linux-x64",
+      "installerUrl": "https://github.com/prelimina/desktop/releases/download/v0.4.1/Prelimina-0.4.1-linux-x64.AppImage",
+      "sha256": "8260009914f0623751fb2ee00c3a1b17206efdab0b9b2b1dd972679318b7092b",
+      "bytes": 76233208,
+      "requirements": [
+        "Vulkan-capable GPU and vendor driver",
+        "No CUDA backend",
+        "No .NET runtime required",
+        "Standard Linux AppImage includes CalculiX + preCICE; licences and upstream source links in COUPLING_LICENSES.md",
+        "Bundled Linux system libraries and AppImage runtime; licences and upstream source links in system-licenses/",
+        "Linux x64; glibc build target: 2.28 (see separate ABI validation report)",
+        "FUSE 2 for AppImage mounting",
+        "Executable AppImage in a user-writable directory for self-updates"
+      ],
+      "signing": "unsigned"
+    },
+    {
+      "channel": "win-x64",
+      "installerUrl": "https://github.com/prelimina/desktop/releases/download/v0.4.1/Prelimina-0.4.1-win-x64-Setup.exe",
+      "sha256": "e976ba31185f7efc27275ec90d8081030798e3e6cc8455bb379a554414a3d8d2",
+      "bytes": 55113919,
+      "requirements": [
+        "Vulkan-capable GPU and vendor driver",
+        "No CUDA backend",
+        "No .NET runtime required",
+        "Windows x64; MSVC runtime bundled; supported Windows versions require qualification"
+      ],
+      "signing": "unsigned"
+    }
+  ]
+}
