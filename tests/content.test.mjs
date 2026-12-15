@@ -158,7 +158,7 @@ test('built pages, links, anchors, and assets are indexable where intended', () 
   const root = resolve('dist');
   assert.ok(existsSync(root), 'Run npm run build before npm test.');
   const htmlFiles = files(root).filter((path) => path.endsWith('.html'));
-  assert.equal(htmlFiles.length, 38);
+  assert.equal(htmlFiles.length, 39);
   for (const path of htmlFiles) {
     const html = readFileSync(path, 'utf8');
     const redirect = Object.entries({
@@ -186,6 +186,8 @@ test('built pages, links, anchors, and assets are indexable where intended', () 
       if (
         path === join(root, 'confirmed', 'index.html') ||
         path === join(root, 'checkout', 'index.html') ||
+        // Unlisted converter page, shared by direct link only.
+        path === join(root, 'rho', 'index.html') ||
         path === join(root, '404.html')
       ) {
         assert.match(html, /name="robots" content="noindex, follow"/);
@@ -427,7 +429,8 @@ test('prelaunch pages do not invent downloads, offers, evidence, or private sour
       /https?:[^"\s<>]*SlangSolvers|github\.com\/[^"\s<>]*SlangSolvers/i,
     );
     assert.doesNotMatch(html, /href="\/(?:validation|pricing|download|docs)\//);
-    if (path !== resolve('dist/index.html')) {
+    // The converter enables its own buttons once an input is loaded.
+    if (path !== resolve('dist/index.html') && path !== resolve('dist/rho/index.html')) {
       assert.doesNotMatch(
         html,
         /<[^>]+(?:disabled|aria-disabled="true")[^>]*>/,

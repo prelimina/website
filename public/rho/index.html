@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rhoxyz setup converter — Prelimina</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="stylesheet" href="converter.css">
+</head>
+<body>
+  <header>
+    <h1>RHOXYZ to PRELIMINA setup converter</h1>
+  </header>
+  <main>
+    <div class="top-grid">
+      <section>
+        <h2>Input and target</h2>
+        <div class="actions">
+          <label class="file">Load Rhoxyz JSON<input id="legacyFile" type="file" accept=".json,application/json"></label>
+        </div>
+        <details id="manualSchemaDetails" class="hidden">
+          <summary>Choose a public schema file manually</summary>
+          <div class="actions">
+            <label class="file">Load public schema<input id="schemaFile" type="file" accept=".json,application/json"></label>
+          </div>
+        </details>
+        <div id="sourceState" class="status">Load a Rhoxyz setup JSON to begin.</div>
+        <label class="control">
+          <span>Run with</span>
+          <select id="solver">
+            <option value="firm" selected>FIRM</option>
+            <option value="flip">FLIP</option>
+            <option value="fvm">FVM</option>
+          </select>
+        </label>
+        <fieldset class="control">
+          <legend>Include solver settings for</legend>
+          <div class="actions">
+            <label><input id="nsFirm" type="checkbox" checked> FIRM</label>
+            <label><input id="nsFlip" type="checkbox" checked> FLIP</label>
+            <label><input id="nsFvm" type="checkbox" checked> FVM</label>
+          </div>
+        </fieldset>
+        <p class="hint">The physics blocks are shared. Each included solver namespace carries that solver's translated settings, so the same file also runs with <code>--solver</code>.</p>
+        <h3>Referenced files</h3>
+        <p class="hint">Select the meshes and CSV tables the input references, or their folder. They convert CSV timelines into keyframes, identify closed tanks that contain the fluid, and can be embedded.</p>
+        <div class="actions">
+          <label class="file">Select files<input id="assetFiles" type="file" multiple></label>
+          <label class="file">Select folder<input id="assetFolder" type="file" webkitdirectory directory multiple></label>
+          <button id="clearAssets" type="button" disabled>Clear selection</button>
+        </div>
+        <label class="ack control-check">
+          <input id="embedMeshes" type="checkbox">
+          <span>Also embed selected PLY, STL, OBJ, and glTF/GLB meshes (up to 100 MiB) as fallbacks beside their paths</span>
+        </label>
+        <div id="assetState" class="status">No referenced files selected.</div>
+        <div id="schemaState" class="status warn">Loading the current public setup schema…</div>
+        <div id="conversionState" class="status">Load an input to see the conversion report.</div>
+      </section>
+      <section>
+        <div class="subhead">
+          <h2>Generated setup JSON</h2>
+          <button id="copyButton" type="button" disabled>Copy</button>
+          <button id="downloadButton" class="primary" type="button" disabled>Download</button>
+        </div>
+        <textarea id="output" readonly spellcheck="false" placeholder="The converted Prelimina setup appears here."></textarea>
+        <label id="ackControl" class="ack hidden">
+          <input id="ackWarnings" type="checkbox">
+          <span>I reviewed the conversion notes and source values that were not transferred.</span>
+        </label>
+      </section>
+    </div>
+    <section>
+      <h2>Conversion report</h2>
+      <div class="card errors">
+        <h3>Blocking errors</h3>
+        <ul id="errorList"><li class="empty">No input loaded.</li></ul>
+      </div>
+      <div class="report-grid">
+        <div class="card">
+          <h3>Mapped values</h3>
+          <ol id="mappedList"><li class="empty">No input loaded.</li></ol>
+        </div>
+        <div class="card">
+          <h3>Review notes</h3>
+          <ul id="notesList"><li class="empty">No notes.</li></ul>
+        </div>
+        <div class="card">
+          <h3>Source values not transferred</h3>
+          <details id="unmappedDetails">
+            <summary id="unmappedSummary">No untransferred values.</summary>
+            <ul id="unmappedList"></ul>
+          </details>
+        </div>
+      </div>
+      <div id="validationState" class="status">Load the generated setup schema to validate the output.</div>
+      <ul id="schemaErrorList" class="hidden"></ul>
+    </section>
+    <p class="hint">Schema validation checks the loaded public JSON Schema structure. Solver semantic validation, asset paths, and numerical compatibility still need <code>prelimina_cli &lt;setup.json&gt; --validate --solver &lt;name&gt;</code>.</p>
+  </main>
+  <script src="rhoxyz_core.js"></script>
+  <script src="converter.js"></script>
+</body>
+</html>

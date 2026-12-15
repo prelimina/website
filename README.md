@@ -122,6 +122,10 @@ Keep the catalogue and its homepage summaries together when revising scope or ma
 
 When replacing a concept schematic with a real capture, record the product version, model assumptions, case status, and any limits. Use explicit dimensions, compressed local media, meaningful alt text, and click-to-play for optional videos. Never present these SVG illustrations as simulation evidence.
 
+## Rhoxyz converter
+
+`/rho/` is an unlisted, noindex page shared by direct link: the Rhoxyz setup converter from `SlangSolvers/tools/rhoxyz_converter`, served from `public/rho/`. Its CSS is a separate file because the CSP blocks inline styles, and its scripts are minified with `esbuild --minify --legal-comments=none`. `simulation.schema.json` is the setup schema of release 0.4.2. Update the files together when the converter or the setup format changes.
+
 ## Publication and release scope
 
 The owner approved publishing this **prelaunch design preview** on 2026-09-22. `src/content/site.json` records that website approval as `publicationApproved: true`. That website approval does not approve software releases, prices, or a general application contact service. The later instruction to publish the supplied Licence Agreement is recorded above. The site still labels its candidate illustrations and unavailable downloads explicitly.
