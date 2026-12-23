@@ -1,0 +1,48 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import { ideas, tankFmu } from '../../content/addons';
+---
+
+<Layout
+  title="Add-ons"
+  description="Add-ons take Prelimina into the tools you already use. The first one puts propellant slosh into spacecraft simulators."
+>
+  <div class="container">
+    <header class="page-hero">
+      <h1>Add-ons</h1>
+      <p>Prelimina inside the tools you already use. Each add-on is separate from the main application.</p>
+    </header>
+    <a class="addon-feature" href={tankFmu.href}>
+      <img
+        src="/assets/add-ons/tank-fmu-card.webp"
+        width="1160"
+        height="1020"
+        alt="A spacecraft with a transparent tank. The liquid inside climbs one wall while the engine burns."
+      />
+      <span class="addon-feature-copy">
+        <span class="addon-audience">{tankFmu.audience}</span>
+        <strong>{tankFmu.title}</strong>
+        <span>{tankFmu.summary}</span>
+        <span class="text-link">See how it works <Icon size={16} /></span>
+      </span>
+    </a>
+    <section class="section addon-ideas">
+      <div class="section-heading">
+        <h2>What should come <em>next?</em></h2>
+        <p>None of these exists yet. We will build the ones people need, so tell us which you would use.</p>
+      </div>
+      <ul>
+        {ideas.map((idea) => (
+          <li>
+            <h3>{idea.title}</h3>
+            <p>{idea.text}</p>
+            <a class="text-link" href={idea.contact} aria-label={`I would use the ${idea.title} add-on`}>
+              I would use this <Icon size={16} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Layout>

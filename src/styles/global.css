@@ -2570,3 +2570,234 @@ em {
     font-size: 17px;
   }
 }
+
+/* Add-ons */
+.addon-feature {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  background: #000;
+  color: #d1cdd3;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.addon-feature img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left;
+}
+.addon-feature-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 40px 44px;
+  font-size: var(--font-body);
+}
+.addon-feature strong {
+  font: 360 44px/1.05 var(--font-serif);
+  letter-spacing: -0.02em;
+  color: #f4f2f5;
+}
+.addon-feature .text-link {
+  color: #f4f2f5;
+}
+.addon-audience {
+  font-size: var(--font-ui);
+  color: #e58a62;
+}
+.addon-ideas ul,
+.addon-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px 48px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.addon-ideas h3,
+.addon-grid h3,
+.addon-steps h3 {
+  margin: 0 0 8px;
+  font: 400 25px/1.2 var(--font-serif);
+  letter-spacing: -0.01em;
+}
+.addon-ideas li p,
+.addon-grid li p,
+.addon-steps li p {
+  margin: 0 0 14px;
+  color: var(--muted);
+}
+.addon-grid svg {
+  margin-bottom: 12px;
+  color: var(--accent);
+}
+.addon-hero {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding-top: 56px;
+  padding-bottom: 72px;
+}
+.addon-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.addon-hero h1 {
+  max-width: 13ch;
+  margin: 26px 0 24px;
+  font-size: var(--font-display);
+  line-height: 1.04;
+}
+.addon-hero .hero-description {
+  max-width: 56ch;
+}
+.addon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 32px;
+}
+.addon-film {
+  background: #000;
+  color: #a09aa7;
+  padding: 36px 0 44px;
+}
+.addon-film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+.addon-film p {
+  max-width: 78ch;
+  margin: 18px 0 0;
+  font-size: var(--font-ui);
+}
+.addon-steps {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 56px;
+  align-items: center;
+}
+.addon-steps ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.addon-steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  margin-bottom: 18px;
+}
+.addon-steps li::before {
+  content: counter(step);
+  grid-row: 1 / 3;
+  font: italic 360 38px/0.9 var(--font-serif);
+  color: var(--accent);
+}
+.addon-steps img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 3px 6px 18px #0004;
+}
+.addon-band {
+  position: relative;
+}
+.addon-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+}
+.addon-facts h2,
+.addon-limits h2 {
+  margin: 0 0 20px;
+  font-size: 36px;
+}
+.addon-facts dl {
+  margin: 0;
+}
+.addon-facts dl > div {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.addon-facts dt {
+  font-weight: 700;
+}
+.addon-facts dt span {
+  margin-left: 8px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.addon-facts dd {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+.addon-facts table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.addon-facts th,
+.addon-facts td {
+  padding: 14px 10px 14px 0;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  font-size: var(--font-ui);
+}
+.addon-facts th {
+  font-weight: 700;
+}
+.addon-facts table + p {
+  font-size: var(--font-ui);
+  color: var(--muted);
+}
+.addon-limits {
+  padding-bottom: 64px;
+}
+.addon-limits p {
+  max-width: 72ch;
+}
+@media (max-width: 900px) {
+  .addon-feature,
+  .addon-hero,
+  .addon-steps,
+  .addon-facts,
+  .addon-ideas ul {
+    grid-template-columns: 1fr;
+  }
+  .addon-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .addon-facts,
+  .addon-steps {
+    gap: 40px;
+  }
+  .addon-feature-copy {
+    padding: 28px 24px 34px;
+  }
+}
+@media (max-width: 560px) {
+  .addon-grid {
+    grid-template-columns: 1fr;
+  }
+  .addon-hero h1 {
+    font-size: 46px;
+  }
+  .addon-hero img {
+    width: 70%;
+    margin: 0 auto;
+  }
+}
+/* The accent at text size, dark enough for WCAG AA on the paper background. */
+.addon-hero .back-link,
+.addon-hero ~ .cta-wrap .signup-pilot .text-link {
+  color: #a5473d;
+}

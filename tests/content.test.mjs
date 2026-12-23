@@ -158,7 +158,7 @@ test('built pages, links, anchors, and assets are indexable where intended', () 
   const root = resolve('dist');
   assert.ok(existsSync(root), 'Run npm run build before npm test.');
   const htmlFiles = files(root).filter((path) => path.endsWith('.html'));
-  assert.equal(htmlFiles.length, 39);
+  assert.equal(htmlFiles.length, 41);
   for (const path of htmlFiles) {
     const html = readFileSync(path, 'utf8');
     const redirect = Object.entries({

@@ -11,6 +11,8 @@ const publicPages = [
   ...Object.keys(legalPages).map((doc) => `/legal/${doc}/`),
   ...showcases.map((showcase) => `/showcases/${showcase.slug}/`),
   '/guide/',
+  '/add-ons/',
+  '/add-ons/tank-fmu/',
 ];
 
 export const GET: APIRoute = () => {

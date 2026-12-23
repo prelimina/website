@@ -725,6 +725,7 @@ export const faqs = [
 
 export const nav = [
   { label: 'Applications', href: '/#applications' },
+  { label: 'Add-ons', href: '/add-ons/' },
   { label: 'About', href: '/#team' },
 ];
 
@@ -740,6 +741,7 @@ export const footerColumns = [
     heading: { label: 'Product' },
     links: [
       { label: 'Download', href: '/#download' },
+      { label: 'Add-ons', href: '/add-ons/' },
       { label: 'FAQ', href: '/#faq' },
     ],
   },

@@ -1,0 +1,131 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import FlowBackdrop from '../../components/FlowBackdrop.astro';
+import { licence } from '../../content/content';
+import { tankFeatures, tankFmu, tankSpeed, tankSteps, tankTools } from '../../content/addons';
+---
+
+<Layout
+  title="Tank FMU: propellant slosh in your own simulator"
+  description="Describe a propellant tank and get an FMU. Your spacecraft simulator loads it, moves the tank, and gets back the force of the liquid, computed in 3-D on your graphics card."
+>
+  <section class="container addon-hero">
+    <div>
+    <a href="/add-ons/" class="back-link"><Icon size={15} /> All add-ons</a>
+    <h1>Real slosh, <em>in your own simulator.</em></h1>
+    <p class="hero-descriptor">Tank FMU, for spacecraft and launch vehicles.</p>
+    <p class="hero-description">
+      Describe a propellant tank and get one file. Your vehicle model loads it and feels the liquid move.
+    </p>
+    <div class="addon-actions">
+      <a class="button button-primary ambient amb-surface-convex amb-mat-matte amb-fillet-2" href={tankFmu.contact}>
+        Bring us your tank <Icon name="diagonal" size={18} />
+      </a>
+      <a class="button ambient amb-surface-convex amb-mat-matte amb-fillet-2" href={tankFmu.guide}>
+        Read the user guide <Icon name="book" size={18} />
+      </a>
+    </div>
+    </div>
+    <img
+      src="/assets/add-ons/tank-fmu-hero.webp"
+      width="1100"
+      height="1300"
+      alt="A cone-bottomed tank with a ring baffle. The propellant splashes above the baffle and is held back below it."
+    />
+  </section>
+  <section class="addon-film" aria-label="Demo flight">
+    <div class="container">
+      <video controls muted playsinline preload="none" poster="/assets/add-ons/tank-fmu-poster.webp" width="1920" height="1080">
+        <source src="/assets/add-ons/tank-fmu-flight.mp4" type="video/mp4" />
+      </video>
+      <p>
+        A 20 second flight of the demo spacecraft with 675 kg of hydrazine. The vehicle and the liquid were computed
+        together; the colour is the speed of the liquid in the tank. 51 seconds, no sound.
+      </p>
+    </div>
+  </section>
+  <section class="section container">
+    <div class="section-heading">
+      <h2>From a sketch <em>to a flight.</em></h2>
+    </div>
+    <div class="addon-steps">
+      <ol>
+        {tankSteps.map((step) => (
+          <li><h3>{step.title}</h3><p>{step.text}</p></li>
+        ))}
+      </ol>
+      <img
+        src="/assets/add-ons/tank-fmu-window.webp"
+        width="1240"
+        height="760"
+        loading="lazy"
+        alt="The Make a tank window: shape, propellant and ports on the left, the tank in 3-D in the middle, and a Make FMU button on the right."
+      />
+    </div>
+  </section>
+  <section class="section band addon-band">
+    <FlowBackdrop seed={2} />
+    <div class="container">
+      <div class="section-heading">
+        <h2>What it <em>handles.</em></h2>
+      </div>
+      <ul class="addon-grid">
+        {tankFeatures.map((item) => (
+          <li>
+            <Icon name={item.icon} size={26} />
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="section container addon-facts">
+    <div>
+      <h2>Works <em>with</em></h2>
+      <dl>
+        {tankTools.map((item) => (
+          <div><dt>{item.tool} <span>{item.status}</span></dt><dd>{item.text}</dd></div>
+        ))}
+      </dl>
+    </div>
+    <div>
+      <h2>How <em>fast</em></h2>
+      <table>
+        <thead><tr><th scope="col">Tank</th><th scope="col">Particles</th><th scope="col">Per second of flight</th></tr></thead>
+        <tbody>
+          {tankSpeed.map((row) => (
+            <tr><td>{row.tank}</td><td>{row.particles}</td><td>{row.time}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <p>Computing time on one NVIDIA RTX 5070 Ti, with a data exchange every 0.05 s.</p>
+    </div>
+  </section>
+  <section class="container addon-limits">
+    <h2>Where it <em>stands</em></h2>
+    <p>
+      Tank FMU is a preview. Tanks and baffles must be rigid, and heat, boiling and gas flow are not modelled. A tank at
+      rest currently reads about 2 % more than its weight. Check it against a case you know before you rely on it.
+    </p>
+    <p>
+      Noncommercial use is free. Commercial use needs a paid licence, and so does passing FMUs on commercially.{' '}
+      <a class="text-link" href={licence.href}>Read the agreement <Icon size={16} /></a>
+    </p>
+  </section>
+  <section class="container cta-wrap">
+    <div class="cta-panel">
+      <div>
+        <h2>Bring us <em>your tank.</em></h2>
+        <p>Send its shape, the propellant and the simulator you use. We are looking for first users with real questions.</p>
+      </div>
+      <a class="button button-primary ambient amb-surface-convex amb-mat-matte amb-fillet-2" href={tankFmu.contact}>
+        Write to us <Icon name="diagonal" size={18} />
+      </a>
+    </div>
+    <p class="signup-pilot">
+      Something to pass around? <a class="text-link" href={tankFmu.brochure}>Two-page brochure (PDF)</a>
+    </p>
+  </section>
+</Layout>
