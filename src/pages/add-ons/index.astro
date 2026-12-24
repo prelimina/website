@@ -1,12 +1,12 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
-import { ideas, tankFmu } from '../../content/addons';
+import { ideas, liquidizer, tankFmu } from '../../content/addons';
 ---
 
 <Layout
   title="Add-ons"
-  description="Add-ons take Prelimina into the tools you already use. The first one puts propellant slosh into spacecraft simulators."
+  description="Add-ons take Prelimina into the tools you already use. Propellant slosh for spacecraft simulators, and liquids for Blender."
 >
   <div class="container">
     <header class="page-hero">
@@ -25,6 +25,21 @@ import { ideas, tankFmu } from '../../content/addons';
         <strong>{tankFmu.title}</strong>
         <span>{tankFmu.summary}</span>
         <span class="text-link">See how it works <Icon size={16} /></span>
+      </span>
+    </a>
+    <a class="addon-feature" href={liquidizer.href}>
+      <img
+        src="/assets/add-ons/liquidizer-card.webp"
+        width="1160"
+        height="750"
+        loading="lazy"
+        alt="Clear liquid crashes through glowing letters that spell Liquidizer."
+      />
+      <span class="addon-feature-copy">
+        <span class="addon-audience">{liquidizer.audience}</span>
+        <strong>{liquidizer.title}</strong>
+        <span>{liquidizer.summary}</span>
+        <span class="text-link">Get it for Blender <Icon name="diagonal" size={16} /></span>
       </span>
     </a>
     <section class="section addon-ideas">

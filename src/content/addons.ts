@@ -20,11 +20,16 @@ export const tankFmu = {
   guide: '/downloads/Prelimina-Tank-FMU-user-guide.pdf',
 };
 
+// Released from its own repository, with its own page and licence.
+export const liquidizer = {
+  href: 'https://prelimina.github.io/fx/',
+  title: 'Liquidizer',
+  audience: 'Blender artists',
+  summary:
+    'Liquid simulation inside Blender. Mark objects as liquid, walls and inflows, bake, and render. An alpha for Windows, free if you credit Liquidizer.',
+};
+
 export const ideas = [
-  {
-    title: 'Blender',
-    text: 'Set up a tank or a splash in Blender, solve it with Prelimina, and render the liquid in the same scene.',
-  },
   {
     title: 'Cryogenic tanks',
     text: 'Heat leaks, boil-off and pressure in hydrogen, methane and oxygen tanks, together with the slosh.',

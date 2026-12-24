@@ -2580,6 +2580,9 @@ em {
   border-radius: 10px;
   overflow: hidden;
 }
+.addon-feature + .addon-feature {
+  margin-top: 24px;
+}
 .addon-feature img {
   display: block;
   width: 100%;
@@ -2615,6 +2618,9 @@ em {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+.addon-ideas ul {
+  grid-template-columns: 1fr 1fr;
 }
 .addon-ideas h3,
 .addon-grid h3,
