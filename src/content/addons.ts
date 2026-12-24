@@ -65,6 +65,7 @@ export const tankFeatures = [
 export const tankTools = [
   { tool: 'Python', status: 'Flown', text: 'A demo spacecraft comes with the kit. Its coupling is one short function, ready to copy.' },
   { tool: 'EcosimPro', status: 'Flown', text: 'Runs in version 7.2 through its FMI library.' },
+  { tool: 'OpenModelica', status: 'Flown', text: 'The kit has a tank component for multibody vehicles, with an example spacecraft.' },
   { tool: 'Simulink and other FMI 2.0 tools', status: 'Not tried yet', text: 'The FMU follows the standard for co-simulation. Tell us which tool you need.' },
 ];
 
